@@ -1,0 +1,4 @@
+$sources = Get-ChildItem -Recurse -Filter "*.java" src | ForEach-Object { $_.FullName }
+javac -d out\classes $sources
+jar cfm out\DLHA.jar out\MANIFEST.MF -C out\classes .
+java -jar out\DLHA.jar
